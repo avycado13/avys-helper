@@ -1,22 +1,22 @@
 {
-	"name": "avys-helper",
-	"module": "index.ts",
-	"type": "module",
-	"private": true,
-	"scripts": {
-		"typecheck": "bun check",
-		"dev": "bun run src/main.ts --hot",
-		"start": "bun run src/main.ts",
-		"lint": "bun run biome check --unsafe",
-		"format": "bun run biome check --fix --unsafe"
-	},
-	"devDependencies": {
-		"@types/bun": "latest"
-	},
-	"peerDependencies": {
-		"typescript": "^7"
-	},
-	"dependencies": {
-		"@slack/bolt": "^5.2.1"
-	}
+  "name": "avys-helper",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check",
+    "dev": "bun run src/main.ts --hot",
+    "start": "bun run src/main.ts",
+    "lint": "bun run biome check --unsafe",
+    "format": "bun run biome check --fix --unsafe"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@slack/bolt": "^5.2.1"
+  }
 }

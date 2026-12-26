@@ -1,23 +1,9 @@
 # avys-helper
+A welcomer bot for my personal channel on hack club slack!
 
-To install dependencies:
+## Demo
+[My Personal Channel](https://app.slack.com/huddle/T0266FRGM/C09AK2LCVNH)
 
-```bash
-bun install
-```
-
-To run:
-
-```bash
-bun run index.ts
-```
-
-To type check:
-
-```bash
-bun check
-```
-
-Run `bun fmt` to format the code.
-
-This project was created using `bun init` in bun v1.4.4. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+## Stack
+- Slack Bolt JS
+- Bun
