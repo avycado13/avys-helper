@@ -18,8 +18,48 @@ const app = new App({
 
 app.event("member_joined_channel", async ({ event, client, say }) => {
 	if (event.channel === process.env.CHANNEL_ID) {
-		say(`<${event.user}> has joind! say hi <U087PUWJP8X>`);
+		say({
+			blocks: [
+				{
+					type: "section",
+					text: {
+						type: "mrkdwn",
+						text: `<@${event.user}> has joind! say hi <@U087PUWJP8X>`,
+					},
+				},
+				{
+					type: "actions",
+					elements: [
+						{
+							type: "button",
+							text: {
+								type: "plain_text",
+								text: "Say Hi!",
+								emoji: true,
+							},
+							value: event.user,
+							action_id: "say_hi",
+						},
+					],
+				},
+			],
+		});
 	}
+});
+
+app.action("say_hi", async ({ ack, body, client }) => {
+	await ack();
+
+	if (body.type !== "block_actions") return;
+
+	const userId = body.user.id;
+	const thread_ts = body.message?.ts || "";
+	await client.chat.postMessage({
+		channel: process.env.CHANNEL_ID!,
+		thread_ts,
+		reply_broadcast: true,
+		text: `<@${userId}> says hi! :hii:`,
+	});
 });
 
 await app.start();
